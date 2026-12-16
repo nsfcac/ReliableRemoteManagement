@@ -39,6 +39,10 @@ bool RuntimeConfig::isStandby() const{
     return role == ControllerRole::Standby;
 }
 
+bool RuntimeConfig::isPaired() const{
+    return paired;
+}
+
 const char* RuntimeConfig::roleString() const{
     switch (role){
         case ControllerRole::Primary:
@@ -57,7 +61,7 @@ bool RuntimeConfig::isValid(const String& device_mac) const{
     if(normalizeMac(mac) != normalizeMac(device_mac)) return false;
     if(rackID.length() == 0) return false;
     if(role == ControllerRole::Unknown) return false;
-    
+    if(role == ControllerRole::Standby && !paired) return false;
     return true;
 }
 
@@ -86,6 +90,7 @@ bool parseRuntimeConfigJson(const String& json, RuntimeConfig& outConfig, String
     cfg.mac = String((const char*)(doc["mac"] | ""));
     cfg.rackID = String((const char*)(doc["rack_id"] | ""));
 
+    cfg.paired = doc["paired"] | false;
     String roleText = String((const char*)(doc["role"] | ""));
     cfg.role = parseRole(roleText);
 
@@ -105,6 +110,8 @@ bool parseRuntimeConfigJson(const String& json, RuntimeConfig& outConfig, String
             error = "No rack id";
         }else if(cfg.role == ControllerRole::Unknown){
             error = "Invalid or Unknown role";
+        }else if(cfg.role == ControllerRole::Standby && !cfg.paired){
+            error = "Standby must be paired (expected to host promote to primary)";
         }else if(cfg.telemetryTopic.length()==0){
             error = "Missing telemetry topic";
         }

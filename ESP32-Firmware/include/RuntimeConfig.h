@@ -13,6 +13,7 @@ struct RuntimeConfig{
 
     String mac;
     String rackID;
+    bool paired = false;
     ControllerRole role = ControllerRole::Unknown;
 
     String telemetryTopic;
@@ -24,6 +25,7 @@ struct RuntimeConfig{
     bool isValid(const String& device_mac) const;
     bool isPrimary() const;
     bool isStandby() const;
+    bool isPaired() const;
 
     const char* roleString() const; //If not used in the future remove it
 };
