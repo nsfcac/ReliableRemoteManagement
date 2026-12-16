@@ -102,6 +102,9 @@ static int readLine(EthernetClient& client, char* buf, size_t bufSz){
 }
 
 // 32 bytes to 64 lowercase hex chars
+// We cannot directly do strcmp on raw bytes against to hex string, so this function
+// converts the raw bytes to hex
+// WARNING: toHex always outputs lower case
 static void toHex(const uint8_t* digest, size_t n, char* out){
     static const char* hexd = "0123456789abcdef";
     for(size_t i=0; i < n;i++){
