@@ -27,7 +27,7 @@ void heartbeatTask(void *param){
     //Send own heartbeat periodically
     if((uint32_t)(now - lastSend) >= HB_SEND_MS){
       lastSend = now;
-      if(!OtaUpdater::isUpdating()){hb.send(now);}
+      if(net.isPaired() && !OtaUpdater::isUpdating()){hb.send(now);}
     }
 
     vTaskDelay(pdMS_TO_TICKS(5));
