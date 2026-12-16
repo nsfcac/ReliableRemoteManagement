@@ -62,7 +62,6 @@ bool RuntimeConfig::isValid(const String& device_mac) const{
     if(rackID.length() == 0) return false;
     if(role == ControllerRole::Unknown) return false;
     if(role == ControllerRole::Standby && !paired) return false;
-    if(telemetryTopic.length() == 0) return false;
     return true;
 }
 
