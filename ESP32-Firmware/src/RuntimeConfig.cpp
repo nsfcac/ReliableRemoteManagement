@@ -39,6 +39,10 @@ bool RuntimeConfig::isStandby() const{
     return role == ControllerRole::Standby;
 }
 
+bool RuntimeConfig::isPaired() const{
+    return paired;
+}
+
 const char* RuntimeConfig::roleString() const{
     switch (role){
         case ControllerRole::Primary:
@@ -86,6 +90,7 @@ bool parseRuntimeConfigJson(const String& json, RuntimeConfig& outConfig, String
     cfg.mac = String((const char*)(doc["mac"] | ""));
     cfg.rackID = String((const char*)(doc["rack_id"] | ""));
 
+    cfg.paired = doc["paired"] | false;
     String roleText = String((const char*)(doc["role"] | ""));
     cfg.role = parseRole(roleText);
 

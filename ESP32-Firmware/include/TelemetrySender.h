@@ -17,6 +17,7 @@ class TelemetrySender {
 
     bool isConfigured() const { return config_.configured; }
     bool isEnabled() const { return config_.enabled; }
+    bool isPaired() const {return config_.paired;}
     ControllerRole role() const { return config_.role; }
 
     bool hello();
